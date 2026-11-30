@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendWise | Attendance Risk Predictor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>AttendWise</h1><p>Student Attendance Risk Predictor</p></div>
+    <button id="logoutBtn" class="secondary hidden" onclick="logout()">Log out</button>
+  </header>
+
+  <main>
+    <section id="loginPage" class="panel login-panel">
+      <h2>Welcome to AttendWise</h2>
+      <p>Sign in to continue</p>
+      <label for="role">Login as</label>
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="student">Student</option>
+      </select>
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter username">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password">
+      <button onclick="login()">Login</button>
+      <p id="loginMessage" class="message"></p>
+      <div class="demo-box">
+        <strong>Demo accounts</strong><br>
+        Admin: <code>admin</code> / <code>admin123</code><br>
+        Student: <code>stu001</code> / <code>student123</code>
+      </div>
+    </section>
+
+    <section id="adminPage" class="hidden">
+      <div class="welcome"><h2>Admin Dashboard</h2><p>Manage students and monitor attendance.</p></div>
+      <div class="stats">
+        <article class="stat"><span>Total Students</span><strong id="totalStudents">0</strong></article>
+        <article class="stat"><span>Average Attendance</span><strong id="averageAttendance">0%</strong></article>
+        <article class="stat"><span>At-risk Students</span><strong id="riskCount">0</strong></article>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showAdminTab('students', this)">Students</button>
+        <button class="tab" onclick="showAdminTab('attendance', this)">Mark Attendance</button>
+        <button class="tab" onclick="showAdminTab('reports', this)">Reports & Alerts</button>
+      </div>
+
+      <section id="studentsTab" class="panel">
+        <h3>Add Student</h3>
+        <div class="form-grid">
+          <input id="newName" placeholder="Student name">
+          <input id="newId" placeholder="Student ID (e.g. STU002)">
+          <input id="newCourse" placeholder="Course">
+          <input id="newSemester" placeholder="Semester (e.g. 1)">
+        </div>
+        <button onclick="addStudent()">Add Student</button>
+        <p id="studentMessage" class="message"></p>
+        <h3>Student Records</h3>
+        <div class="filters">
+          <input id="searchStudent" placeholder="Search name or ID" oninput="renderStudents()">
+          <select id="courseFilter" onchange="renderStudents()"><option value="">All courses</option></select>
+          <select id="semesterFilter" onchange="renderStudents()"><option value="">All semesters</option></select>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>ID</th><th>Course</th><th>Semester</th><th>Attendance</th><th>Status</th><th>History</th></tr></thead>
+          <tbody id="studentTable"></tbody>
+        </table></div>
+      </section>
+
+      <section id="attendanceTab" class="panel hidden">
+        <h3>Record Attendance</h3>
+        <div class="form-grid">
+          <select id="attendanceStudent"></select>
+          <input id="attendanceDate" type="date">
+          <select id="attendanceStatus"><option value="Present">Present</option><option value="Absent">Absent</option></select>
+        </div>
+        <button onclick="markAttendance()">Save Attendance</button>
+        <p id="attendanceMessage" class="message"></p>
+        <p class="hint">Only one attendance entry per student per date is allowed.</p>
+      </section>
+
+      <section id="reportsTab" class="panel hidden">
+        <h3>Attendance Alerts</h3>
+        <p class="hint">Students below 75% attendance are shown here.</p>
+        <ul id="alertsList" class="alerts"></ul>
+        <h3>Export Report</h3>
+        <p>Download student attendance percentages as a CSV file.</p>
+        <button onclick="exportReport()">Download CSV Report</button>
+      </section>
+    </section>
+
+    <section id="studentPage" class="hidden">
+      <div class="welcome"><h2>My Attendance</h2><p id="studentWelcome"></p></div>
+      <div class="stats">
+        <article class="stat"><span>Attendance Percentage</span><strong id="myPercentage">0%</strong></article>
+        <article class="stat"><span>Classes Attended</span><strong id="myPresent">0</strong></article>
+        <article class="stat"><span>Total Classes</span><strong id="myTotal">0</strong></article>
+      </div>
+      <section class="panel">
+        <h3>My Attendance History</h3>
+        <p id="myRisk" class="message"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="myHistory"></tbody>
+        </table></div>
+      </section>
+    </section>
+  </main>
+  <footer>AttendWise • Front-end academic project demo</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
