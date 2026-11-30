@@ -1,2 +1,2 @@
 # attendance-risk-predictor
-Predicts student attendance risk and tracks how many classes can be missed safely.
+Student Attendance Risk Predictor – A web-based attendance management system with admin and student dashboards, attendance tracking and risk identification.
